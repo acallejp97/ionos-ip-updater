@@ -1,28 +1,13 @@
 FROM python:3.14-alpine
 
-COPY --from=ghcr.io/astral-sh/uv:0.12.23 /uv /uvx /bin/
+ENV PYTHONUNBUFFERED=1
 
-RUN apk add --no-cache bash curl dcron supervisor tzdata
+WORKDIR /app
 
-ENV TZ=Madrid/Europe
+COPY app/ /app/
 
-WORKDIR /usr/src/app
+RUN mkdir -p /data && chown 10001:10001 /data
 
-COPY pyproject.toml uv.lock ./
+USER 10001:10001
 
-RUN uv export --locked --no-dev --no-default-groups --no-emit-project \
-        --no-header --no-annotate --format requirements.txt \
-        --output-file /tmp/requirements.txt \
-    && if [ -s /tmp/requirements.txt ]; then uv pip sync --system /tmp/requirements.txt; fi \
-    && rm /tmp/requirements.txt
-
-COPY app/ /usr/src/app/
-
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
-
-COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
-
-RUN touch /var/log/cron.log
-
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
+CMD ["python", "-m", "app.main"]
