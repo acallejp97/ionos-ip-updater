@@ -1,9 +1,16 @@
 services:
-  docker_image_with_cron:
-    container_name: docker_image_with_cron
-    image: ghcr.io/acallejp97/template:latest
+  ionos-ip-updater:
+    image: ghcr.io/acallejp97/ionos-ip-updater:latest
+    pull_policy: always
     environment:
-      - NOTIFICATION_URL=tgram://<BOT_TOKEN>/<CHAT_ID>
-      - CRON=0 8 * * 2-4
-      - TZ=Europe/Madrid
+      IONOS_USER: "your_ionos_api_user"
+      IONOS_PASS: "your_ionos_api_password"
+      IONOS_DOMAINS: "example.com,www.example.com"
+      UPDATE_INTERVAL_SECONDS: "300"
+      DOMAIN_DELAY_SECONDS: "60"
+    volumes:
+      - ip-cache:/data
     restart: unless-stopped
+
+volumes:
+  ip-cache:
