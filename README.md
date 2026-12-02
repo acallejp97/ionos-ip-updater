@@ -13,7 +13,7 @@ Actualiza los dominios de DynDNS de IONOS al detectar un cambio en la IP públic
    docker compose up -d
    ```
 
-Compose usa la imagen publicada como `ghcr.io/acallejp97/ionos-ip-updater:latest`. El intervalo predeterminado es de 300 segundos y la pausa entre dominios es de 60 segundos; puedes cambiar `UPDATE_INTERVAL_SECONDS` y `DOMAIN_DELAY_SECONDS` directamente en el YAML. El volumen Docker `ip-cache` conserva el último IP y las URLs privadas de actualización DynDNS, necesarias para cambiar los registros sin volver a activar la configuración en cada ciclo.
+Compose usa la imagen publicada como `ghcr.io/acallejp97/ionos-ip-updater:latest`. La zona horaria predeterminada es `Europe/Madrid`; puedes cambiar `TZ` en `docker-compose.yml` por otra zona IANA, por ejemplo `Europe/London` o `UTC`. El intervalo predeterminado es de 300 segundos y la pausa entre dominios es de 60 segundos; puedes cambiar `UPDATE_INTERVAL_SECONDS` y `DOMAIN_DELAY_SECONDS` directamente en el YAML. El volumen Docker `ip-cache` conserva el último IP y las URLs privadas de actualización DynDNS, necesarias para cambiar los registros sin volver a activar la configuración en cada ciclo.
 
 Si una configuración DynDNS existente no tiene una URL guardada y la API de IONOS solo devuelve un `bulkId`, el servicio lo informa como error en lugar de dar la actualización por válida. Reactiva esa configuración en IONOS para obtener una URL nueva; el servicio la guardará en el volumen para los siguientes reinicios.
 

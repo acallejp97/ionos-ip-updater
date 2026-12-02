@@ -8,6 +8,7 @@ services:
       IONOS_DOMAINS: "example.com,www.example.com"
       UPDATE_INTERVAL_SECONDS: "300"
       DOMAIN_DELAY_SECONDS: "60"
+      TZ: "Europe/Madrid"
     volumes:
       - ip-cache:/data
     restart: unless-stopped
